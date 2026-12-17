@@ -1,0 +1,137 @@
+/* Regular */
+@font-face {
+    font-family: "Graphik";
+    src: url("../../assets/Fonts/Graphik-Regular-Trial.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Medium */
+@font-face {
+    font-family: "Graphik";
+    src: url("../../assets/Fonts/Graphik-Medium-Trial.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Semibold */
+@font-face {
+    font-family: "Graphik";
+    src: url("../../assets/Fonts/Graphik-Semibold-Trial.otf") format("opentype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Bold */
+@font-face {
+    font-family: "Graphik";
+    src: url("../../assets/Fonts/Graphik-Bold-Trial.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Black */
+@font-face {
+    font-family: "Graphik";
+    src: url("../../assets/Fonts/Graphik-Black-Trial.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+   font-family: "Graphik", sans-serif;
+   font-weight: 400;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+h2 {
+    font-family: "Graphik", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 35px;
+    hyphens: auto;
+    word-break: break-word;
+}
+
+H3 {
+    color: #00497c;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    font-weight: 600;
+    margin-left: 55px;
+}
+
+p {
+    color: #384050;
+    font-size: 1em;
+    margin-bottom: 30px;
+    margin-left: 75px;
+}
+
+.TitreVert {
+    transform: translateY(-15%);
+    color: #ffffff;
+    background-color: #82b864;
+    font-size: 2em;
+    margin-bottom: 8px;
+    margin-left: 35px;
+    width: 350px;
+    padding: 25px 15px;
+}
+
+.TitreRouge {
+    color: #ffffff;
+    background-color: #cd2c2e;
+    font-size: 2em;
+    margin-bottom: 8px;
+    margin-left: 35px;
+    width: 350px;
+    padding: 25px 15px;
+}
+
+/* Petite barre blanche */
+.TitreVert::before,
+.TitreRouge::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 8px;
+    margin: 5px 0px;
+    background-color: #FFFFFF;
+}
+
+.Section {
+    margin-bottom: 80px;
+    background-color: #f1f8fc;
+    padding-bottom: 20px;
+}
+
+.Artisan {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px;
+    border-left: 1px solid #0074c7;
+}
+
+.ArtisanMois {
+    border-left: 1px solid #0074c7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: left;
+}
+
+.Artisan p, .Artisan h3, .Artisan address {
+    margin: 5px 10px;
+}
