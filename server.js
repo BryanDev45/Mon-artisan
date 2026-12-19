@@ -25,7 +25,11 @@ app.get('/legales', (req, res) => {
 
 // À garder en dernier : cette route répond aux URL inconnues.
 app.use((req, res) => {
-  res.status(404).send('Page non trouvée');
+  res.status(404).sendFile(path.join(__dirname, 'Front/404', '404.html'));
+});
+
+app.use((req, res) => {
+  res.status(500).send('Une erreur est survenue');
 });
 
 app.listen(port, () => {
