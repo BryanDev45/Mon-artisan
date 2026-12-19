@@ -118,8 +118,8 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  margin: 40px;
-  border-left: 1px solid #0074c7;
+  margin: 50px;
+  gap: 50px;
 }
 * html .Artisan p, * html .Artisan h3, * html .Artisan address,
 * body .Artisan p,
