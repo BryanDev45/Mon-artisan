@@ -1,11 +1,11 @@
-main input{
+.search-container input{
     border: 1px solid #0074c7;
     border-radius: 30px;
     padding: 10px 20px;
     width: 70%;
 }
 
-main img{
+.search-container img{
     transform: translateX(-200%);
     width: 20px;
     height: auto;

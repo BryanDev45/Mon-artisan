@@ -60,7 +60,7 @@ header {
         gap: 20px;
         padding-right: 20px;
 
-        input[type="text"] {
+        .searchContenair input[type="text"] {
             padding: 5px;
             border: 0;
             border-right: 1px solid #0074c7;
@@ -69,7 +69,7 @@ header {
             font-size: 1.1rem;
         }
 
-        img {
+        .searchContenair img {
             transform: translateX(-275%);
             cursor: pointer;
             width: 20px;

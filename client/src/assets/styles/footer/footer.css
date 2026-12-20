@@ -53,7 +53,8 @@ footer a::after {
   transform-origin: center;
   transition: transform 0.25s ease;
 }
-footer address p {
+footer address p, footer address a {
+  text-decoration: none;
   font-size: 14px;
   margin: 0;
   text-align: center;
@@ -65,3 +66,7 @@ footer address p {
 }
 
 /*# sourceMappingURL=footer.css.map */
+
+footer address a {
+  display: block;
+}

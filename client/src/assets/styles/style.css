@@ -1,7 +1,7 @@
 /* Regular */
 @font-face {
   font-family: "Graphik";
-  src: url("../../assets/Fonts/Graphik-Regular-Trial.otf") format("opentype");
+  src: url("/Fonts/Graphik-Regular-Trial.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,23 +9,15 @@
 /* Medium */
 @font-face {
   font-family: "Graphik";
-  src: url("../../assets/Fonts/Graphik-Medium-Trial.otf") format("opentype");
+  src: url("/Fonts/Graphik-Medium-Trial.otf") format("opentype");
   font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-/* Semibold */
-@font-face {
-  font-family: "Graphik";
-  src: url("../../assets/Fonts/Graphik-Semibold-Trial.otf") format("opentype");
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 /* Bold */
 @font-face {
   font-family: "Graphik";
-  src: url("../../assets/Fonts/Graphik-Bold-Trial.otf") format("opentype");
+  src: url("/Fonts/Graphik-Bold-Trial.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -33,7 +25,7 @@
 /* Black */
 @font-face {
   font-family: "Graphik";
-  src: url("../../assets/Fonts/Graphik-Black-Trial.otf") format("opentype");
+  src: url("/Fonts/Graphik-Black-Trial.otf") format("opentype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -91,10 +83,6 @@
   width: 350px;
   padding: 25px 15px;
 }
-* html,
-* body {
-  /* Petite barre blanche */
-}
 * html .TitreVert::before,
 * html .TitreRouge::before,
 * body .TitreVert::before,
@@ -134,6 +122,11 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: left;
+}
+* html .etoile,
+* body .etoile {
+  color: #b8860b;
+  font-size: 1.25rem;
 }
 
 /*# sourceMappingURL=style.css.map */

@@ -55,7 +55,7 @@ header div {
   gap: 20px;
   padding-right: 20px;
 }
-header div input[type=text] {
+header div .searchContenair input[type=text] {
   padding: 5px;
   border: 0;
   border-right: 1px solid #0074c7;
@@ -63,7 +63,7 @@ header div input[type=text] {
   padding-right: 20px;
   font-size: 1.1rem;
 }
-header div img {
+header div .searchContenair img {
   transform: translateX(-275%);
   cursor: pointer;
   width: 20px;
