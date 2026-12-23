@@ -1,9 +1,9 @@
-import "../styles/footer/footer.css";
+import "../styles/footer/footer.scss";
 import { Link } from 'react-router';
 
 function Footer() {
     return (
-        <footer className="row">
+        <footer>
             <img
                 src="/images/Logo_White.svg"
                 alt="Logo de Trouve mon artisan"

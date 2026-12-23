@@ -1,12 +1,19 @@
-import Notes from './Note.jsx'
+import { Link } from 'react-router';
+import Notes from './Note.jsx';
 
-function CardTop({ artisan, note, spécialité, adresse }) {
+function CardTop({ id, artisan, note, spécialité, adresse }) {
   return (
-    <div className="ArtisanMois col-md-3">
-        <h3>{artisan}</h3>
+    <div className="ArtisanMois h-100 position-relative">
+      <div className="ArtisanEntete">
+        <h3>
+          <Link to={`/artisan/${id}`} className="stretched-link text-reset text-decoration-none">
+            {artisan}
+          </Link>
+        </h3>
         <Notes note={note} />
-        <p>{spécialité}</p>
-        <address>{adresse}</address>
+      </div>
+      <p>{spécialité}</p>
+      <address>{adresse}</address>
     </div>
   );
 }

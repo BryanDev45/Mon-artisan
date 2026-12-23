@@ -1,5 +1,10 @@
-import "../styles/style.css";
+import "../styles/style.scss";
+import { artisans } from '../../data/artisans.js';
 import Card_Top from '../components/Card_Top.jsx';
+
+const artisansDuMois = [...artisans]
+    .sort((a, b) => b.note - a.note)
+    .slice(0, 3);
 
 function Accueil() {
     return (
@@ -17,10 +22,18 @@ function Accueil() {
             </div>
 
             <h2 className="TitreRouge">Nos artisans du mois</h2>
-            <div className="Artisan row">
-                <Card_Top />
-                <Card_Top />
-                <Card_Top />
+            <div className="Artisan row g-4">
+                {artisansDuMois.map((a) => (
+                    <div className="col-12 col-md-4" key={a.id_artisan}>
+                        <Card_Top
+                            id={a.id_artisan}
+                            artisan={a.nom}
+                            note={a.note}
+                            spécialité={a.spécialité}
+                            adresse={a.ville}
+                        />
+                    </div>
+                ))}
             </div>
         </>
     );

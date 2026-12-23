@@ -7,7 +7,7 @@ import Artisan from './assets/pages/Artisan.jsx';
 import Legales from './assets/pages/Legales.jsx';
 import NotFound from './assets/pages/NotFound.jsx';
 
-import "./assets/styles/style.css";
+import "./assets/styles/style.scss";
 
 function Layout() {
   return (

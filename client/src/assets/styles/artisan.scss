@@ -1,0 +1,118 @@
+div {
+    
+    .Section1 {
+        display: flex;
+        justify-content:space-evenly;
+        align-items:flex-start;
+        margin-bottom: 25px;
+        padding: 25px;
+        background-color: #f1f8fc;
+    }
+
+    .imgArtisan {
+        height: 350px;
+        width: auto;
+    }
+
+    div {
+        .Presentation {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            h1, p, address {
+                padding: 0;
+                margin: 0;
+            }
+
+            h1{
+                font-weight: 800;
+            }
+
+            .etoile {
+            font-size: 2rem;
+        }
+
+            p{
+                font-size: large;
+                font-weight: 500;
+            }
+
+            address{
+                font-size: large;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .APropos{
+        margin-top: 45px;
+        margin-left: 35px;
+    }
+
+    .Contact {
+        margin-top: 45px;
+        margin-left: 35px;
+    }
+
+    .APropos::before,
+    .Contact::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 8px;
+        margin: 5px 0px;
+        background-color: #0074c7;
+    }
+
+    .SectionContact {
+        display: flex;
+        flex-direction: row;
+        justify-content:space-evenly;
+    }
+
+    .Mail{
+        border-left: 1px solid #0074c7;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: left;
+    }
+
+    .SiteWeb {
+        border-left: 1px solid #0074c7;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: left;
+    }
+
+    .Mail h3,
+    .SiteWeb h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 10px;
+
+        &::before {
+            content: "";
+            flex-shrink: 0;
+            width: 1rem;
+            height: 0.3rem;
+            background-color: #0074c7;
+        }
+    }
+
+    .WebAffichage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 20px;
+
+        a {
+            text-decoration: none;
+            font-weight: 700;
+        }
+    }
+}
