@@ -19,3 +19,42 @@
     background-color: #f1f8fc;
     padding: 70px;
 }
+
+.CardResult {
+    border: 1px solid #0074c7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: left;
+    padding-right: 56px;
+
+    > img {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        height: 24px;
+        width: 24px;
+    }
+
+    .ArtisanEntete {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        
+        a {
+            font-size: 1.5rem; 
+            font-weight: 600; 
+        }
+
+        .etoile {
+            margin-left: 10px;
+        }
+
+    }
+}
+
+.etoile {
+    color: #b8860b;
+    font-size: 1.5rem;
+}

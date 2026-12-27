@@ -1,12 +1,10 @@
 import "../styles/style.scss";
-import { artisans } from '../../data/artisans.js';
+import useApi from '../hooks/useApi.js';
 import Card_Top from '../components/Card_Top.jsx';
 
-const artisansDuMois = [...artisans]
-    .sort((a, b) => b.note - a.note)
-    .slice(0, 3);
-
 function Accueil() {
+    const { donnees: artisansDuMois, erreur, chargement } = useApi('/api/artisans/top');
+
     return (
         <>
             <div className="Section">
@@ -22,8 +20,11 @@ function Accueil() {
             </div>
 
             <h2 className="TitreRouge">Nos artisans du mois</h2>
+            {chargement && <p className="text-center">Chargement…</p>}
+            {erreur && <p className="text-center" role="alert">Impossible de charger les artisans.</p>}
+
             <div className="Artisan row g-4">
-                {artisansDuMois.map((a) => (
+                {artisansDuMois?.map((a) => (
                     <div className="col-12 col-md-4" key={a.id_artisan}>
                         <Card_Top
                             id={a.id_artisan}

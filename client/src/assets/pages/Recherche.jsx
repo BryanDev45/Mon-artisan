@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from 'react-router';
-import { artisans } from '../../data/artisans.js';
-import Card_Top from '../components/Card_Top.jsx';
-import { filtrerArtisans } from '../utils/recherche.js';
+import useApi from '../hooks/useApi.js';
+import Card_Result from '../components/Card_Result.jsx';
 import "../styles/recherche.scss";
 
 export default function Recherche() {
@@ -9,7 +8,9 @@ export default function Recherche() {
   const q = searchParams.get('q') ?? '';
   const categorie = searchParams.get('categorie') ?? '';
 
-  const resultats = filtrerArtisans(artisans, { q, categorie });
+  const parametres = new URLSearchParams({ q, categorie });
+  const { donnees, erreur, chargement } = useApi(`/api/artisans?${parametres}`, 300);
+  const resultats = donnees ?? [];
 
   function modifierRecherche(event) {
     const valeur = event.target.value;
@@ -37,19 +38,25 @@ export default function Recherche() {
 
       <div className="text-center mt-4">
         <p role="status" className="m-0">
-          {resultats.length} résultat{resultats.length > 1 ? 's' : ''}
-          {categorie && ` dans la catégorie ${categorie}`}
+          {chargement ? 'Recherche…' : !erreur && (
+            <>
+              {resultats.length} résultat{resultats.length > 1 ? 's' : ''}
+              {categorie && ` dans la catégorie ${categorie}`}
+            </>
+          )}
         </p>
         {(q || categorie) && <Link to="/recherche">Voir tous les artisans</Link>}
       </div>
 
-      {resultats.length === 0 ? (
+      {erreur ? (
+        <p role="alert" className="text-center my-5 mx-0">La recherche est indisponible pour le moment.</p>
+      ) : !chargement && resultats.length === 0 ? (
         <p className="text-center my-5 mx-0">Aucun artisan ne correspond à votre recherche.</p>
       ) : (
         <div className="Artisan row g-4">
           {resultats.map((a) => (
-            <div className="col-12 col-md-4" key={a.id_artisan}>
-              <Card_Top
+            <div className="col-12" key={a.id_artisan}>
+              <Card_Result
                 id={a.id_artisan}
                 artisan={a.nom}
                 note={a.note}

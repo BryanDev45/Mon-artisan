@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { artisans } from '../../data/artisans.js';
+import useApi from '../hooks/useApi.js';
 import Notes from '../components/Note.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -7,9 +7,12 @@ import "../styles/artisan.scss";
 
 export default function Artisan() {
   const {id} = useParams();
-  const artisan = artisans.find((a) => a.id_artisan === Number(id));
+  const { donnees: artisan, erreur, chargement } = useApi(`/api/artisans/${encodeURIComponent(id)}`);
 
-  if (!artisan) return <NotFound />
+  if (chargement) return <p className="text-center my-5">Chargement…</p>;
+  // 400 : identifiant mal formé ; 404 : artisan inexistant.
+  if (erreur?.status === 400 || erreur?.status === 404) return <NotFound />;
+  if (erreur) return <p className="text-center my-5" role="alert">Impossible de charger cet artisan.</p>;
 
   return (
     <>
